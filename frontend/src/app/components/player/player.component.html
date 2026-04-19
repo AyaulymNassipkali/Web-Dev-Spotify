@@ -1,0 +1,35 @@
+<div class="fixed-bottom bg-dark text-white py-3 border-top border-secondary" *ngIf="currentTrack">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Информация о треке + кнопка Play/Pause -->
+      <div class="col-md-8 d-flex align-items-center">
+        <button 
+          class="btn btn-outline-light btn-lg rounded-circle me-4" 
+          (click)="togglePlayPause()">
+          <i class="bi fs-3" 
+             [ngClass]="isPlaying ? 'bi-pause-fill' : 'bi-play-fill'">
+          </i>
+        </button>
+
+        <div>
+          <h6 class="mb-1 text-white">{{ currentTrack.title }}</h6>
+          <small class="text-muted">
+            {{ currentTrack.artist_name || currentTrack.artist || 'Unknown Artist' }}
+          </small>
+        </div>
+      </div>
+
+      <!-- Кнопка Stop справа -->
+      <div class="col-md-4 text-end">
+        <button 
+          class="btn btn-outline-danger" 
+          (click)="stop()">
+          <i class="bi bi-stop-fill me-2"></i>
+          Stop
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
